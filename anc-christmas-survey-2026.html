@@ -55,6 +55,8 @@
   .scale label.on{background:var(--red);border-color:var(--red);color:#fff}
   .scale label:focus-within{outline:2px solid var(--gold);outline-offset:1px}
   .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
+  .sel{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+  .sel:focus{outline:2px solid var(--gold);border-color:var(--gold)}
   textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;resize:vertical;background:#fff;color:var(--ink)}
   textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
   .count{text-align:right;font-size:12px;color:var(--soft);margin-top:4px}
@@ -131,8 +133,8 @@ const CONFIG = {
 const LANGS = [["ko","한국어"],["en","English"],["ja","日本語"],["zhcn","简体中文"],["zhtw","繁體中文"],["es","Español"]];
 
 const T = {
-ko:{game:"구해줄거냥?",title:"크리스마스 설문조사 🎄",sub:"집사님의 이야기를 들려주세요! 2분이면 끝나요.",reward:"참여 보상 보석 10개",
- meta:"12월 25일 오후 5시 ~ 1월 1일 오후 5시 (한국 시간) · 10문항",
+ko:{game:"구해줄거냥?",title:"크리스마스 설문조사 🎄",sub:"집사님의 이야기를 들려주세요! 3분이면 끝나요.",reward:"참여 보상 보석 10개",
+ meta:"12월 25일 오후 5시 ~ 1월 1일 오후 5시 (한국 시간) · 15문항",
  req:"필수",opt:"선택",pick1:"하나만 골라 주세요",pickN:"최대 3개까지 골라 주세요",need:"답변을 선택해 주세요",
  submit:"제출하고 보상 받기",sending:"보내는 중…",fail:"전송하지 못했어요. 연결을 확인하고 다시 눌러 주세요.",
  privacy:"닉네임·이메일 같은 개인정보는 적지 말아 주세요. 응답은 게임 개선에만 사용해요.",
@@ -149,10 +151,15 @@ ko:{game:"구해줄거냥?",title:"크리스마스 설문조사 🎄",sub:"집�
   {t:"이번 크리스마스 이벤트 중 가장 좋았던 것은?",o:["선물 가득 산타 하우스","코인 핫타임","산타 하우스 마을 배경","아직 참여하지 못했어요"]},
   {t:"새해에 가장 보고 싶은 것은?",o:["새로운 고양이","새 코스튬","새 마을 배경·시설","새로운 퍼즐 모드","시즌 이벤트 더 자주","친구와 함께하는 콘텐츠"]},
   {t:"친구에게 구해줄거냥?을 추천할 의향이 얼마나 있나요?",lo:"전혀 없어요",hi:"꼭 추천할래요"},
+  {t:"구해줄거냥?에서 결제(상품 구매)를 해 본 적이 있나요?",o:["없어요","1번","2~5번","6번 이상","응답하지 않을게요"]},
+  {t:"주로 어떤 기기로 플레이하나요?",o:["안드로이드 폰","아이폰","안드로이드 태블릿","아이패드","기타"]},
+  {t:"살고 있는 나라는 어디인가요?",ph:"나라를 선택해 주세요",other:"기타",na:"응답하지 않을게요"},
+  {t:"연령대를 알려 주세요.",o:["13세 이하","14~19세","20대","30대","40대","50대 이상","응답하지 않을게요"]},
+  {t:"성별을 알려 주세요.",o:["여성","남성","그 외","응답하지 않을게요"]},
   {t:"구해줄거냥?에 바라는 점이나 하고 싶은 말을 남겨 주세요.",ph:"자유롭게 적어 주세요 (300자 이내)"}
  ]},
-en:{game:"Arrows & Cats",title:"Christmas Survey 🎄",sub:"Tell us about your time with the cats! It only takes 2 minutes.",reward:"Reward: 10 Gems",
- meta:"Dec 25, 12:00 AM – Jan 1, 12:00 AM (PST) · 10 questions",
+en:{game:"Arrows & Cats",title:"Christmas Survey 🎄",sub:"Tell us about your time with the cats! It only takes 3 minutes.",reward:"Reward: 10 Gems",
+ meta:"Dec 25, 12:00 AM – Jan 1, 12:00 AM (PST) · 15 questions",
  req:"Required",opt:"Optional",pick1:"Choose one",pickN:"Choose up to 3",need:"Please choose an answer",
  submit:"Submit & get reward",sending:"Sending…",fail:"Couldn't send. Please check your connection and try again.",
  privacy:"Please don't include personal info like nicknames or emails. Answers are only used to improve the game.",
@@ -169,10 +176,15 @@ en:{game:"Arrows & Cats",title:"Christmas Survey 🎄",sub:"Tell us about your t
   {t:"What did you like most about this Christmas?",o:["Santa's Gift House","Coin Hot Time","Santa House town backdrop","I haven't joined yet"]},
   {t:"What would you most like to see in the new year?",o:["New cats","New costumes","New town backdrops & facilities","New puzzle modes","More seasonal events","Play with friends"]},
   {t:"How likely are you to recommend Arrows & Cats to a friend?",lo:"Not likely",hi:"Very likely"},
+  {t:"Have you ever made a purchase in Arrows & Cats?",o:["Never","Once","2–5 times","6+ times","Prefer not to say"]},
+  {t:"Which device do you mainly play on?",o:["Android phone","iPhone","Android tablet","iPad","Other"]},
+  {t:"Which country do you live in?",ph:"Select a country",other:"Other",na:"Prefer not to say"},
+  {t:"What is your age group?",o:["13 or under","14–19","20–29","30–39","40–49","50 or over","Prefer not to say"]},
+  {t:"What is your gender?",o:["Female","Male","Other","Prefer not to say"]},
   {t:"Anything you'd like to tell us?",ph:"Write freely (up to 300 characters)"}
  ]},
-ja:{game:"にゃんこレスキュー！",title:"クリスマスアンケート 🎄",sub:"みなさんの声を聞かせてください！2分で終わります。",reward:"参加報酬 ジェム10個",
- meta:"12月25日 17:00 ～ 1月1日 17:00（日本時間）・全10問",
+ja:{game:"にゃんこレスキュー！",title:"クリスマスアンケート 🎄",sub:"みなさんの声を聞かせてください！3分で終わります。",reward:"参加報酬 ジェム10個",
+ meta:"12月25日 17:00 ～ 1月1日 17:00（日本時間）・全15問",
  req:"必須",opt:"任意",pick1:"1つ選んでください",pickN:"3つまで選べます",need:"回答を選んでください",
  submit:"送信して報酬を受け取る",sending:"送信中…",fail:"送信できませんでした。通信状況を確認して、もう一度お試しください。",
  privacy:"ニックネームやメールアドレスなどの個人情報は書かないでください。回答はゲームの改善にのみ使用します。",
@@ -189,10 +201,15 @@ ja:{game:"にゃんこレスキュー！",title:"クリスマスアンケート 
   {t:"今回のクリスマスイベントで一番よかったものは？",o:["サンタのプレゼントハウス","コインホットタイム","サンタハウスの町の背景","まだ参加していません"]},
   {t:"新年にいちばん見たいものは？",o:["新しいねこ","新しいコスチューム","新しい町の背景・施設","新しいパズルモード","季節イベントをもっと","友だちと遊べるコンテンツ"]},
   {t:"にゃんこレスキュー！を友だちにすすめたいと思いますか？",lo:"まったく思わない",hi:"ぜひすすめたい"},
+  {t:"にゃんこレスキュー！で課金（アイテム購入）をしたことはありますか？",o:["ない","1回","2～5回","6回以上","答えたくない"]},
+  {t:"主に遊んでいる端末は？",o:["Androidスマホ","iPhone","Androidタブレット","iPad","その他"]},
+  {t:"お住まいの国・地域は？",ph:"選択してください",other:"その他",na:"答えたくない"},
+  {t:"年代を教えてください。",o:["13歳以下","14～19歳","20代","30代","40代","50代以上","答えたくない"]},
+  {t:"性別を教えてください。",o:["女性","男性","その他","答えたくない"]},
   {t:"ご意見・ご要望があればお聞かせください。",ph:"自由にお書きください（300文字以内）"}
  ]},
-zhcn:{game:"救救猫咪！",title:"圣诞问卷调查 🎄",sub:"说说你和猫咪们的故事吧！只需 2 分钟。",reward:"参与奖励：宝石 10 个",
- meta:"12月25日 16:00 – 1月1日 16:00（北京时间）· 共 10 题",
+zhcn:{game:"救救猫咪！",title:"圣诞问卷调查 🎄",sub:"说说你和猫咪们的故事吧！只需 3 分钟。",reward:"参与奖励：宝石 10 个",
+ meta:"12月25日 16:00 – 1月1日 16:00（北京时间）· 共 15 题",
  req:"必填",opt:"选填",pick1:"请选择一项",pickN:"最多选择 3 项",need:"请选择答案",
  submit:"提交并领取奖励",sending:"提交中…",fail:"提交失败。请检查网络后再试一次。",
  privacy:"请不要填写昵称、邮箱等个人信息。回答仅用于改进游戏。",
@@ -209,10 +226,15 @@ zhcn:{game:"救救猫咪！",title:"圣诞问卷调查 🎄",sub:"说说你和�
   {t:"这次圣诞活动中你最喜欢什么？",o:["圣诞老人的礼物屋","金币加倍时间","圣诞老人小屋小镇背景","还没有参加"]},
   {t:"新的一年你最想看到什么？",o:["新猫咪","新服装","新小镇背景和设施","新的解谜模式","更多季节活动","和朋友一起玩的内容"]},
   {t:"你有多大可能把救救猫咪！推荐给朋友？",lo:"完全不会",hi:"一定会推荐"},
+  {t:"你在救救猫咪！中付费购买过吗？",o:["没有","1 次","2–5 次","6 次以上","不想回答"]},
+  {t:"你主要用什么设备玩？",o:["安卓手机","iPhone","安卓平板","iPad","其他"]},
+  {t:"你居住在哪个国家/地区？",ph:"请选择",other:"其他",na:"不想回答"},
+  {t:"你的年龄段是？",o:["13 岁及以下","14–19 岁","20–29 岁","30–39 岁","40–49 岁","50 岁及以上","不想回答"]},
+  {t:"你的性别是？",o:["女","男","其他","不想回答"]},
   {t:"还有什么想对我们说的吗？",ph:"请随意填写（300 字以内）"}
  ]},
-zhtw:{game:"貓咪大救援",title:"聖誕問卷調查 🎄",sub:"說說你和貓咪們的故事吧！只要 2 分鐘。",reward:"參加獎勵：寶石 10 個",
- meta:"12月25日 16:00 – 1月1日 16:00（台灣時間）· 共 10 題",
+zhtw:{game:"貓咪大救援",title:"聖誕問卷調查 🎄",sub:"說說你和貓咪們的故事吧！只要 3 分鐘。",reward:"參加獎勵：寶石 10 個",
+ meta:"12月25日 16:00 – 1月1日 16:00（台灣時間）· 共 15 題",
  req:"必填",opt:"選填",pick1:"請選擇一項",pickN:"最多選擇 3 項",need:"請選擇答案",
  submit:"送出並領取獎勵",sending:"送出中…",fail:"送出失敗。請確認網路連線後再試一次。",
  privacy:"請不要填寫暱稱、電子郵件等個人資料。回答僅用於改善遊戲。",
@@ -229,10 +251,15 @@ zhtw:{game:"貓咪大救援",title:"聖誕問卷調查 🎄",sub:"說說你和�
   {t:"這次聖誕活動中你最喜歡什麼？",o:["聖誕老人的禮物屋","金幣加倍時間","聖誕老人小屋小鎮背景","還沒有參加"]},
   {t:"新的一年你最想看到什麼？",o:["新貓咪","新服裝","新小鎮背景和設施","新的解謎模式","更多季節活動","和朋友一起玩的內容"]},
   {t:"你有多大可能把貓咪大救援推薦給朋友？",lo:"完全不會",hi:"一定會推薦"},
+  {t:"你在貓咪大救援中付費購買過嗎？",o:["沒有","1 次","2–5 次","6 次以上","不想回答"]},
+  {t:"你主要用什麼裝置玩？",o:["Android 手機","iPhone","Android 平板","iPad","其他"]},
+  {t:"你居住在哪個國家/地區？",ph:"請選擇",other:"其他",na:"不想回答"},
+  {t:"你的年齡層是？",o:["13 歲以下","14–19 歲","20–29 歲","30–39 歲","40–49 歲","50 歲以上","不想回答"]},
+  {t:"你的性別是？",o:["女","男","其他","不想回答"]},
   {t:"還有什麼想對我們說的嗎？",ph:"請自由填寫（300 字以內）"}
  ]},
-es:{game:"Gatos Arqueros",title:"Encuesta de Navidad 🎄",sub:"¡Cuéntanos cómo te va con los gatitos! Solo toma 2 minutos.",reward:"Recompensa: 10 gemas",
- meta:"25 dic, 12:00 a. m. – 1 ene, 12:00 a. m. (PST) · 10 preguntas",
+es:{game:"Gatos Arqueros",title:"Encuesta de Navidad 🎄",sub:"¡Cuéntanos cómo te va con los gatitos! Solo toma 3 minutos.",reward:"Recompensa: 10 gemas",
+ meta:"25 dic, 12:00 a. m. – 1 ene, 12:00 a. m. (PST) · 15 preguntas",
  req:"Obligatoria",opt:"Opcional",pick1:"Elige una",pickN:"Elige hasta 3",need:"Elige una respuesta",
  submit:"Enviar y recibir recompensa",sending:"Enviando…",fail:"No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
  privacy:"No incluyas datos personales como apodos o correos. Las respuestas solo se usan para mejorar el juego.",
@@ -249,11 +276,17 @@ es:{game:"Gatos Arqueros",title:"Encuesta de Navidad 🎄",sub:"¡Cuéntanos có
   {t:"¿Qué te gustó más de esta Navidad?",o:["Casa de regalos de Santa","Hora de monedas","Fondo del pueblo Casa de Santa","Todavía no he participado"]},
   {t:"¿Qué te gustaría ver en el nuevo año?",o:["Gatos nuevos","Disfraces nuevos","Fondos e instalaciones nuevos","Nuevos modos de puzle","Más eventos de temporada","Jugar con amigos"]},
   {t:"¿Qué tan probable es que recomiendes Gatos Arqueros a un amigo?",lo:"Nada probable",hi:"Muy probable"},
+  {t:"¿Has hecho alguna compra en Gatos Arqueros?",o:["Nunca","Una vez","2–5 veces","6 o más veces","Prefiero no decirlo"]},
+  {t:"¿En qué dispositivo juegas principalmente?",o:["Teléfono Android","iPhone","Tableta Android","iPad","Otro"]},
+  {t:"¿En qué país vives?",ph:"Elige un país",other:"Otro",na:"Prefiero no decirlo"},
+  {t:"¿Cuál es tu rango de edad?",o:["13 o menos","14–19","20–29","30–39","40–49","50 o más","Prefiero no decirlo"]},
+  {t:"¿Cuál es tu género?",o:["Femenino","Masculino","Otro","Prefiero no decirlo"]},
   {t:"¿Quieres decirnos algo más?",ph:"Escribe libremente (hasta 300 caracteres)"}
  ]}
 };
 
 /* 문항 구조 (언어 무관 키 — 시트에는 이 키 값으로 저장) */
+const COUNTRIES = ["KR","US","JP","TW","HK","CN","SG","MY","PH","ID","TH","VN","IN","AU","NZ","CA","GB","DE","FR","IT","ES","NL","RU","TR","MX","BR","AR","CL","CO","PE"];
 const QS = [
   {id:"q1_tenure",   kind:"single", keys:["lt1w","1w_1m","1m_3m","gt3m"], req:true},
   {id:"q2_daily",    kind:"single", keys:["lt10m","10_30m","30_60m","gt1h"], req:true},
@@ -264,7 +297,12 @@ const QS = [
   {id:"q7_xmas",     kind:"single", keys:["santa_gift_house","coin_hot_time","santa_backdrop","not_yet"], req:true},
   {id:"q8_wish",     kind:"multi",  keys:["new_cats","new_costumes","new_backdrop_facility","new_puzzle_mode","more_seasonal","social"], req:true, max:3},
   {id:"q9_nps",      kind:"scale",  req:true},
-  {id:"q10_comment", kind:"text",   req:false, maxLen:300}
+  {id:"q10_purchase",kind:"single", keys:["never","once","2_5","6plus","no_answer"], req:true},
+  {id:"q11_device",  kind:"single", keys:["android_phone","iphone","android_tablet","ipad","other"], req:true},
+  {id:"q12_country", kind:"select", req:true},
+  {id:"q13_age",     kind:"single", keys:["u13","14_19","20s","30s","40s","50plus","no_answer"], req:true},
+  {id:"q14_gender",  kind:"single", keys:["female","male","other","no_answer"], req:true},
+  {id:"q15_comment", kind:"text",   req:false, maxLen:300}
 ];
 
 const state = {lang:"en", answers:{}};
@@ -302,7 +340,7 @@ function renderForm(){
   QS.forEach((q,i)=>{
     const qt=t.q[i],box=el("section","q");box.dataset.id=q.id;
     const h=el("h2");h.append(el("span","n","Q"+(i+1)),document.createTextNode(qt.t));box.append(h);
-    box.append(el("p","hint",q.kind==="multi"?t.pickN:q.kind==="single"?t.pick1:q.req?t.req:t.opt));
+    box.append(el("p","hint",q.kind==="multi"?t.pickN:(q.kind==="single"||q.kind==="select")?t.pick1:q.req?t.req:t.opt));
     if(q.kind==="single"||q.kind==="multi"){
       const wrap=el("div","opts");
       q.keys.forEach((key,j)=>{
@@ -326,6 +364,16 @@ function renderForm(){
         lab.append(inp,document.createTextNode(v));wrap.append(lab)}
       const ends=el("div","ends");ends.append(el("span","",qt.lo),el("span","",qt.hi));
       box.append(wrap,ends);
+    }else if(q.kind==="select"){
+      const sl=document.createElement("select");sl.className="sel";
+      const o0=new Option(qt.ph,"");o0.disabled=true;sl.append(o0);
+      let dn=null;try{dn=new Intl.DisplayNames([document.documentElement.lang],{type:"region"})}catch(e){}
+      const list=COUNTRIES.map(c=>[c,dn?dn.of(c):c]).sort((a,b)=>a[1].localeCompare(b[1],document.documentElement.lang));
+      for(const [c,n] of list)sl.append(new Option(n,c));
+      sl.append(new Option(qt.other,"OTHER"),new Option(qt.na,"NA"));
+      sl.value=state.answers[q.id]||"";
+      sl.onchange=()=>{state.answers[q.id]=sl.value;box.classList.remove("err")};
+      box.append(sl);
     }else{
       const ta=document.createElement("textarea");ta.maxLength=q.maxLen;ta.placeholder=qt.ph;ta.value=state.answers[q.id]||"";
       const c=el("div","count",(ta.value.length)+" / "+q.maxLen);
@@ -363,12 +411,9 @@ async function onSubmit(e){
   const t=T[state.lang],btn=$("#submitBtn"),st=$("#status");st.textContent="";
   if(!validate())return;
   btn.disabled=true;btn.textContent=t.sending;
-  const A=state.answers,J=k=>(A[k]||[]).join("|"),TX=(k,n)=>(A[k]||"").trim().slice(0,n);
-  const payload={survey:CONFIG.SURVEY_ID,rid:anonId(),lang:state.lang,platform:platform(),
-    tzOffsetMin:new Date().getTimezoneOffset(),
-    q1_tenure:A.q1_tenure,q2_daily:A.q2_daily,q3_source:A.q3_source,q4_genre:J("q4_genre"),
-    q5_other_games:TX("q5_other_games",100),q6_fav:J("q6_fav"),q7_xmas:A.q7_xmas,
-    q8_wish:J("q8_wish"),q9_nps:A.q9_nps,q10_comment:TX("q10_comment",300)};
+  const A=state.answers;
+  const payload={survey:CONFIG.SURVEY_ID,rid:anonId(),lang:state.lang,platform:platform(),tzOffsetMin:new Date().getTimezoneOffset()};
+  for(const q of QS){const v=A[q.id];payload[q.id]=q.kind==="multi"?(v||[]).join("|"):q.kind==="text"?(v||"").trim().slice(0,q.maxLen):v}
   try{
     // text/plain → CORS 사전 요청 없이 Apps Script로 전송 (응답은 읽지 않음)
     await fetch(CONFIG.ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
